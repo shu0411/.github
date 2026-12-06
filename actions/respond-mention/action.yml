@@ -74,6 +74,10 @@ runs:
       with:
         claude_code_oauth_token: ${{ inputs.claude-code-oauth-token }}
         trigger_phrase: ${{ inputs.trigger-phrase }}
+        # implement-issue が作るPRは作成者が bot（app/claude）で書き込み権限を確認できず、
+        # 既定では npm / npx などチェックアウトしたコードを実行するコマンドが拒否される。
+        # メンションした人の書き込み権限は Action 側で確認されるため、この制限は外す
+        restrict_untrusted_prs: "false"
         claude_args: |
           --max-turns ${{ inputs.max-turns }}
           --model ${{ inputs.model }}
