@@ -127,6 +127,9 @@ runs:
           上記を報告して終了する。コメントに `@claude` という文字列を書かないこと。
 
           ${{ inputs.extra-prompt }}
+        # 1回きりの実行で、メインの会話が終わるとバックグラウンドの作業も止まるため、
+        # サブエージェントやコマンドをバックグラウンドで実行させず、終了を待たせる
+        settings: '{"env":{"CLAUDE_CODE_DISABLE_BACKGROUND_TASKS":"1"}}'
         claude_args: |
           --max-turns ${{ inputs.max-turns }}
           --model ${{ inputs.model }}

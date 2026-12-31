@@ -121,6 +121,9 @@ runs:
           ## design-issue Skill
 
           ${{ steps.skill.outputs.content }}
+        # 1回きりの実行で、メインの会話が終わるとバックグラウンドの作業も止まるため、
+        # サブエージェントやコマンドをバックグラウンドで実行させず、終了を待たせる
+        settings: '{"env":{"CLAUDE_CODE_DISABLE_BACKGROUND_TASKS":"1"}}'
         claude_args: |
           --max-turns ${{ inputs.max-turns }}
           --model ${{ inputs.model }}
@@ -160,6 +163,9 @@ runs:
             コメントで確認したい点を質問する
           - Issue本文にまだ設計のセクション（仕様・技術設計など）がない場合は、設計は行わず、
             「`${{ inputs.label-trigger }}` ラベルを付けると設計が始まる」旨をコメントで案内する
+        # 1回きりの実行で、メインの会話が終わるとバックグラウンドの作業も止まるため、
+        # サブエージェントやコマンドをバックグラウンドで実行させず、終了を待たせる
+        settings: '{"env":{"CLAUDE_CODE_DISABLE_BACKGROUND_TASKS":"1"}}'
         claude_args: |
           --max-turns ${{ inputs.max-turns }}
           --model ${{ inputs.model }}

@@ -46,6 +46,10 @@ Issue 設計・実装・メンション応答の Composite Action は実行時�
 `design-issue` はラベル付与での設計時に、これに加えて `skills/design-issue/SKILL.md` をプロンプトに取り込む
 （dotfiles は public である必要がある）。
 
+Issue 設計・実装の Composite Action は、Claude Code の設定 `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1` で
+サブエージェントやコマンドのバックグラウンド実行を無効にしている。Actions 上の実行は 1 回きりで、
+メインの会話が終わるとバックグラウンドの作業も止まり、実装が途中で終わってしまうため。
+
 ## 導入手順
 
 1. 下記のコマンドでリポジトリの Secrets に `CLAUDE_CODE_OAUTH_TOKEN` を登録する
